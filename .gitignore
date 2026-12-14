@@ -1,0 +1,10 @@
+node_modules/
+dist/
+audit-output/
+tmp/
+.agent/
+.agents/
+.gemini/
+.DS_Store
+*.local
+*.log

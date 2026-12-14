@@ -1,0 +1,96 @@
+@layer motion {
+  /* Native CSS Scroll-Driven Reading Progress when supported */
+  @supports (animation-timeline: scroll()) {
+    @keyframes optical-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      animation: optical-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* Native @starting-style transitions for drawers & confirmation states */
+  .mobile-drawer.is-open,
+  .dossier-drawer.is-open {
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+
+  .drawer-backdrop.is-open {
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .booking-confirmation:not([hidden]) {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 420ms var(--ease-editorial), transform 420ms var(--ease-editorial);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes draw-check {
+    from {
+      stroke-dashoffset: 34;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .booking-confirmation:not([hidden]) .confirm-check-path {
+    stroke-dasharray: 34;
+    stroke-dashoffset: 0;
+    animation: draw-check 480ms var(--ease-optical) 120ms both;
+  }
+
+  /* View Transitions API smooth view & filter morphs */
+  ::view-transition-old(collection-stage),
+  ::view-transition-new(collection-stage) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .collection-stage {
+    view-transition-name: collection-stage;
+  }
+
+  /* Masked SplitText line clip helper */
+  .split-line-mask {
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+
+  /* Mandatory Reduced Motion Protection */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .scroll-progress {
+      animation: none !important;
+    }
+
+    .workshop-chapters.has-active-tracking .workshop-chapter {
+      opacity: 1 !important;
+    }
+  }
+}

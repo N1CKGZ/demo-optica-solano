@@ -1,0 +1,846 @@
+@layer layout {
+  /* --------------------------------------------------------------------------
+     Header & Reading Progress Hairline
+  -------------------------------------------------------------------------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: var(--header-h);
+    background-color: color-mix(in oklch, var(--bg-paper) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-subtle);
+    transition: background-color var(--dur-ui) var(--ease-editorial),
+      border-color var(--dur-ui) var(--ease-editorial);
+  }
+
+  .site-header.is-scrolled {
+    background-color: color-mix(in oklch, var(--bg-paper) 97%, transparent);
+    border-bottom-color: var(--line-strong);
+  }
+
+  .scroll-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--accent-cobalt);
+    transform-origin: left center;
+    transform: scaleX(var(--scroll-progress));
+    pointer-events: none;
+  }
+
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--ink-slate);
+    min-height: 44px;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .brand-mark svg {
+    width: 34px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.6vw, 2.4rem);
+  }
+
+  .nav-link {
+    position: relative;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-slate);
+    text-decoration: none;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+    transition: color var(--dur-micro) var(--ease-tactile);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.15rem;
+    height: 1px;
+    background-color: var(--accent-cobalt);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-ui) var(--ease-editorial);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link[aria-current='true'] {
+    color: var(--accent-cobalt);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current='true']::after {
+    transform: scaleX(1);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--ink-slate);
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-tactile),
+      border-color var(--dur-micro) var(--ease-tactile);
+  }
+
+  .nav-toggle:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--ink-slate);
+  }
+
+  @media (max-width: 860px) {
+    .desktop-nav,
+    .header-cta {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Hero — Asymmetric 12-Col Architectural Spread
+  -------------------------------------------------------------------------- */
+  .hero-section {
+    padding-top: clamp(2.5rem, 5.5vw, 4.75rem);
+    padding-bottom: clamp(3.5rem, 7vw, 6.25rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: clamp(2rem, 4vw, 3rem);
+    align-items: end;
+  }
+
+  .hero-copy {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.35rem, 2.4vw, 2rem);
+    padding-bottom: 0.5rem;
+  }
+
+  .hero-lead {
+    font-size: clamp(1.0625rem, 1.35vw, 1.22rem);
+    line-height: 1.56;
+    color: var(--ink-muted);
+    max-width: 46ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    padding-top: 0.25rem;
+  }
+
+  .hero-anchor-meta {
+    margin-top: clamp(1rem, 2.5vw, 2.25rem);
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line-subtle);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+  }
+
+  .meta-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .meta-key {
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+  }
+
+  .meta-val {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-slate);
+  }
+
+  .hero-plate-col {
+    grid-column: 7 / span 6;
+  }
+
+  .hero-plate {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-frame);
+    border: 1px solid var(--line-subtle);
+    background-color: var(--bg-stone);
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+  }
+
+  .hero-caption {
+    margin-top: 0.8rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 980px) {
+    .hero-copy {
+      grid-column: 1 / -1;
+      padding-bottom: 0;
+    }
+
+    .hero-plate-col {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .hero-section {
+      padding-top: 1.5rem;
+      padding-bottom: 2.75rem;
+    }
+
+    .hero-grid {
+      row-gap: 1.5rem;
+    }
+
+    .hero-copy {
+      gap: 1rem;
+    }
+
+    .hero-actions {
+      gap: 0.65rem;
+      padding-top: 0.1rem;
+    }
+
+    .hero-anchor-meta {
+      margin-top: 0.5rem;
+      padding-top: 0.85rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 0.85rem;
+    }
+
+    .meta-key {
+      font-size: 0.8125rem;
+    }
+
+    .meta-val {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Deep Slate Editorial Manifesto Band (#121E24)
+  -------------------------------------------------------------------------- */
+  .band-dark {
+    background-color: var(--ink-slate);
+    color: var(--ink-on-dark);
+  }
+
+  .manifesto-section {
+    padding-top: clamp(4.25rem, 8.5vw, 7.5rem);
+    padding-bottom: clamp(4.25rem, 8.5vw, 7.5rem);
+  }
+
+  .manifesto-top {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem) var(--grid-gap);
+    align-items: start;
+  }
+
+  .manifesto-heading {
+    grid-column: 1 / span 7;
+    color: var(--ink-on-dark);
+  }
+
+  .manifesto-body {
+    grid-column: 8 / span 5;
+    color: var(--ink-on-dark-muted);
+    font-size: clamp(1rem, 1.15vw, 1.1rem);
+    line-height: 1.65;
+    padding-top: 0.35rem;
+  }
+
+  .manifesto-notes {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line-on-dark);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3vw, 3rem);
+  }
+
+  .manifesto-note {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .manifesto-note h3 {
+    color: var(--ink-on-dark);
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  }
+
+  .manifesto-note p {
+    color: var(--ink-on-dark-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 920px) {
+    .manifesto-heading,
+    .manifesto-body {
+      grid-column: 1 / -1;
+    }
+
+    .manifesto-notes {
+      grid-template-columns: 1fr;
+    }
+
+    .manifesto-note + .manifesto-note {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line-on-dark);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Collection Section Layout
+  -------------------------------------------------------------------------- */
+  .collection-section {
+    padding-top: clamp(4.75rem, 9vw, 8.25rem);
+    padding-bottom: clamp(4.75rem, 9vw, 8.25rem);
+  }
+
+  .section-intro-row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem var(--grid-gap);
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section-intro-title {
+    grid-column: 1 / span 7;
+  }
+
+  .section-intro-copy {
+    grid-column: 8 / span 5;
+    color: var(--ink-muted);
+    justify-self: end;
+    max-width: 44ch;
+  }
+
+  @media (max-width: 860px) {
+    .section-intro-title,
+    .section-intro-copy {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Pinned / Scroll-Scrubbed Workshop Chapter (#taller)
+  -------------------------------------------------------------------------- */
+  .band-stone {
+    background-color: var(--bg-stone);
+  }
+
+  .workshop-section {
+    padding-top: clamp(4.5rem, 8.5vw, 7.5rem);
+    padding-bottom: clamp(4.5rem, 8.5vw, 7.5rem);
+  }
+
+  .workshop-header {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    max-width: 58ch;
+  }
+
+  .workshop-header p {
+    margin-top: 1rem;
+    color: var(--ink-muted);
+  }
+
+  .workshop-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    row-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .workshop-visual-col {
+    grid-column: 1 / span 6;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+
+  .workshop-stage-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-frame);
+    border: 1px solid var(--line-subtle);
+    background-color: var(--bg-paper);
+    aspect-ratio: 3 / 4;
+    max-height: 74vh;
+    width: 100%;
+  }
+
+  .workshop-stage-media {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    clip-path: inset(0% 0% 0% 0%);
+    transition: opacity 520ms var(--ease-editorial);
+  }
+
+  .workshop-stage-media.is-active {
+    opacity: 1;
+    z-index: 2;
+  }
+
+  .workshop-stage-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .workshop-visual-meta {
+    margin-top: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .workshop-progress-track {
+    width: 100%;
+    height: 2px;
+    background-color: var(--line-subtle);
+    margin-top: 0.65rem;
+    overflow: hidden;
+  }
+
+  .workshop-progress-fill {
+    height: 100%;
+    width: 25%;
+    background-color: var(--accent-cobalt);
+    transform-origin: left center;
+    transition: width 420ms var(--ease-editorial);
+  }
+
+  .workshop-chapters {
+    grid-column: 7 / span 6;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .workshop-chapter {
+    padding-top: clamp(2rem, 5.5vh, 4rem);
+    padding-bottom: clamp(2rem, 5.5vh, 4rem);
+    border-top: 1px solid var(--line-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: opacity var(--dur-ui) var(--ease-editorial);
+  }
+
+  .workshop-chapter:last-child {
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .workshop-chapter-mobile-img {
+    display: none;
+    margin-bottom: 0.5rem;
+    border-radius: var(--radius-frame);
+    border: 1px solid var(--line-subtle);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+
+  .workshop-chapter-mobile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .workshop-chapter-meta {
+    color: var(--accent-bottle);
+    font-weight: 500;
+  }
+
+  .workshop-chapter p {
+    color: var(--ink-muted);
+    line-height: 1.62;
+  }
+
+  .workshop-chapter-detail {
+    font-size: var(--text-small);
+    color: var(--ink-slate);
+    padding-top: 0.25rem;
+  }
+
+  @media (min-width: 901px) {
+    .workshop-chapters.has-active-tracking .workshop-chapter {
+      border-top-color: var(--line-subtle);
+      transition: border-color var(--dur-ui) var(--ease-editorial);
+    }
+
+    .workshop-chapters.has-active-tracking .workshop-chapter.is-active {
+      border-top-color: var(--accent-cobalt);
+    }
+
+    .workshop-chapters.has-active-tracking .workshop-chapter.is-active .workshop-chapter-meta {
+      color: var(--accent-cobalt);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .workshop-visual-col {
+      display: none;
+    }
+
+    .workshop-chapters {
+      grid-column: 1 / -1;
+    }
+
+    .workshop-chapter {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .workshop-chapter-mobile-img {
+      display: block;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Clinical Ledger, Specialists & Client Notes (#gabinete)
+  -------------------------------------------------------------------------- */
+  .clinic-section {
+    padding-top: clamp(4.75rem, 9vw, 8rem);
+    padding-bottom: clamp(4.75rem, 9vw, 8rem);
+  }
+
+  .specialists-grid {
+    margin-top: clamp(3.5rem, 7vw, 5.5rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line-subtle);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem var(--grid-gap);
+  }
+
+  .specialists-intro {
+    grid-column: 1 / span 4;
+  }
+
+  .specialists-intro p {
+    margin-top: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .specialists-list {
+    grid-column: 5 / span 8;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3vw, 3rem);
+  }
+
+  .specialist-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .specialist-role {
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--accent-cobalt);
+  }
+
+  .specialist-card p {
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+  }
+
+  .client-notes {
+    margin-top: clamp(3.25rem, 6vw, 5rem);
+    padding-top: clamp(2.25rem, 4.5vw, 3.25rem);
+    border-top: 1px solid var(--line-subtle);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .client-note {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .client-note blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.18rem, 1.65vw, 1.42rem);
+    line-height: 1.42;
+    color: var(--ink-slate);
+    max-width: 44ch;
+  }
+
+  .client-note figcaption {
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+  }
+
+  .client-note strong {
+    color: var(--ink-slate);
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .specialists-intro,
+    .specialists-list {
+      grid-column: 1 / -1;
+    }
+
+    .specialists-list,
+    .client-notes {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Appointment Scheduler Section (#agenda)
+  -------------------------------------------------------------------------- */
+  .scheduler-section {
+    padding-top: clamp(4.5rem, 8.5vw, 7.5rem);
+    padding-bottom: clamp(4.5rem, 8.5vw, 7.5rem);
+  }
+
+  .scheduler-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem) var(--grid-gap);
+    align-items: start;
+  }
+
+  .scheduler-aside {
+    grid-column: 1 / span 4;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .scheduler-aside p {
+    color: var(--ink-muted);
+  }
+
+  .scheduler-main {
+    grid-column: 5 / span 8;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-frame);
+    padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  }
+
+  @media (max-width: 960px) {
+    .scheduler-aside,
+    .scheduler-main {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Visit Roma Norte, Architectural Map SVG & FAQ (#visita)
+  -------------------------------------------------------------------------- */
+  .visit-section {
+    padding-top: clamp(4.5rem, 8vw, 7rem);
+    padding-bottom: clamp(4rem, 7.5vw, 6.5rem);
+  }
+
+  .visit-hero-plate {
+    overflow: hidden;
+    border-radius: var(--radius-frame);
+    border: 1px solid var(--line-subtle);
+    aspect-ratio: 16 / 9;
+    max-height: 620px;
+    width: 100%;
+    margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+    background-color: var(--bg-stone);
+  }
+
+  .visit-hero-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .visit-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem) var(--grid-gap);
+    align-items: start;
+  }
+
+  .visit-info {
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .visit-map-col {
+    grid-column: 6 / span 7;
+  }
+
+  .faq-block {
+    margin-top: clamp(4rem, 7.5vw, 6rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line-subtle);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem var(--grid-gap);
+  }
+
+  .faq-intro {
+    grid-column: 1 / span 4;
+  }
+
+  .faq-intro p {
+    margin-top: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .faq-list {
+    grid-column: 5 / span 8;
+  }
+
+  @media (max-width: 920px) {
+    .visit-info,
+    .visit-map-col,
+    .faq-intro,
+    .faq-list {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Footer
+  -------------------------------------------------------------------------- */
+  .site-footer {
+    border-top: 1px solid var(--line-subtle);
+    padding-top: clamp(2.5rem, 5vw, 3.75rem);
+    padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
+    background-color: var(--bg-paper);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .footer-brand p {
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+  }
+
+  .footer-nav a {
+    font-size: var(--text-small);
+    color: var(--ink-slate);
+    text-decoration: none;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    transition: color var(--dur-micro) var(--ease-tactile);
+  }
+
+  .footer-nav a:hover {
+    color: var(--accent-cobalt);
+  }
+
+  .footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+  }
+}

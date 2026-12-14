@@ -1,0 +1,254 @@
+@layer reset, tokens, base, layout, components, motion, utilities;
+
+@layer tokens {
+  :root {
+    /* Material-derived palette (DESIGN.md: honed mineral limestone, slate, cobalt, bottle green) */
+    --bg-paper: #f3f2ef;
+    --bg-stone: #e8e6df;
+    --bg-paper-elevated: #f9f8f5;
+    --ink-slate: #121e24;
+    --ink-muted: #46545b;
+    --accent-cobalt: #1b49c4;
+    --accent-cobalt-deep: #14379a;
+    --accent-cobalt-on-dark: #9cb8ff;
+    --accent-bottle: #1e4d3b;
+    --accent-error: #a4262c;
+    --ink-on-dark: #f3f2ef;
+    --ink-on-dark-muted: #b8c3c8;
+
+    --line-subtle: rgba(18, 30, 36, 0.14);
+    --line-strong: rgba(18, 30, 36, 0.3);
+    --line-on-dark: rgba(243, 242, 239, 0.18);
+    --surface-hover: rgba(18, 30, 36, 0.045);
+
+    /* Typography families (self-hosted variable fonts) */
+    --font-display: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+    --font-sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Fluid typographic scale (balanced 3-line display cap under 6rem) */
+    --text-display: clamp(2.45rem, 4.35vw, 4.15rem);
+    --text-h2: clamp(1.95rem, 3.6vw, 3.15rem);
+    --text-h3: clamp(1.28rem, 1.9vw, 1.68rem);
+    --text-h4: 1.06rem;
+    --text-body: clamp(1rem, 1.05vw, 1.0625rem);
+    --text-small: 0.9rem;
+    --text-spec: 0.8125rem;
+
+    /* Layout geometry */
+    --container-max: 1380px;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --grid-gap: clamp(1rem, 2vw, 1.75rem);
+    --header-h: 76px;
+    --radius-frame: 2px;
+    --radius-control: 4px;
+    --radius-pill: 999px;
+
+    /* Motion curves & durations */
+    --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-tactile: cubic-bezier(0.25, 1, 0.5, 1);
+    --dur-micro: 180ms;
+    --dur-ui: 320ms;
+    --dur-reveal: 760ms;
+
+    /* Scroll progress CSS variable fallback */
+    --scroll-progress: 0;
+  }
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+    color-scheme: light;
+    caret-color: var(--accent-cobalt);
+    scrollbar-color: color-mix(in oklch, var(--ink-slate) 35%, transparent) var(--bg-paper);
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-paper);
+    color: var(--ink-slate);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: color-mix(in oklch, var(--accent-cobalt) 14%, transparent);
+  }
+
+  /* Subtle 0KB inline SVG mineral limestone paper grain */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.026;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  img,
+  picture,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--accent-cobalt) 18%, var(--bg-paper));
+    color: var(--ink-slate);
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: normal;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    line-height: 0.96;
+    letter-spacing: -0.032em;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.04;
+    letter-spacing: -0.024em;
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  h4 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .spec-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-spec);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    color: var(--ink-muted);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cobalt);
+    outline-offset: 3px;
+  }
+
+  .band-dark :focus-visible {
+    outline-color: var(--accent-cobalt-on-dark);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100%;
+    left: var(--gutter);
+    z-index: 200;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--ink-slate);
+    color: var(--ink-on-dark);
+    border-radius: var(--radius-control);
+    text-decoration: none;
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+@layer utilities {
+  .container {
+    width: min(100%, var(--container-max));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+}
