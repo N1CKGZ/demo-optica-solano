@@ -24,6 +24,15 @@
     }
   }
 
+  @media (max-width: 767px) {
+    .mobile-drawer.is-open,
+    .dossier-drawer.is-open {
+      @starting-style {
+        transform: translateY(100%);
+      }
+    }
+  }
+
   .drawer-backdrop.is-open {
     @starting-style {
       opacity: 0;

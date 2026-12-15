@@ -55,6 +55,13 @@
     /* Scroll progress CSS variable fallback */
     --scroll-progress: 0;
   }
+
+  @media (max-width: 767px) {
+    :root {
+      --header-h: 64px;
+      --gutter: 1.125rem;
+    }
+  }
 }
 
 @layer reset {

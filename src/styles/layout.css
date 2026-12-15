@@ -843,4 +843,272 @@
     font-size: var(--text-small);
     color: var(--ink-muted);
   }
+
+  /* --------------------------------------------------------------------------
+     Mobile Craft Refinements (<= 767px ONLY — Desktop >= 768px untouched)
+  -------------------------------------------------------------------------- */
+  @media (max-width: 767px) {
+    .brand-name {
+      font-size: 1.15rem;
+    }
+
+    .hero-section {
+      padding-top: 1.15rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .hero-grid {
+      row-gap: 1.3rem;
+    }
+
+    .hero-copy {
+      gap: 0.85rem;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.15rem, 8.6vw, 2.75rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-lead {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      max-width: 100%;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      width: 100%;
+      padding-top: 0.15rem;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+      min-height: 46px;
+      justify-content: center;
+    }
+
+    .hero-anchor-meta {
+      margin-top: 0.3rem;
+      padding-top: 0.85rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem 0.9rem;
+    }
+
+    .meta-key {
+      font-size: 0.78rem;
+    }
+
+    .meta-val {
+      font-size: 0.86rem;
+      line-height: 1.32;
+    }
+
+    .hero-caption {
+      margin-top: 0.55rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.18rem;
+    }
+
+    .hero-caption .spec-mono {
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .manifesto-section {
+      padding-top: 3.25rem;
+      padding-bottom: 3.25rem;
+    }
+
+    .manifesto-top {
+      gap: 1rem;
+    }
+
+    .manifesto-body {
+      padding-top: 0;
+      font-size: 0.96rem;
+      line-height: 1.58;
+    }
+
+    .manifesto-notes {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      gap: 1.35rem;
+    }
+
+    .manifesto-note + .manifesto-note {
+      padding-top: 1.35rem;
+    }
+
+    .manifesto-note p {
+      font-size: 0.93rem;
+      line-height: 1.56;
+    }
+
+    .collection-section {
+      padding-top: 3.25rem;
+      padding-bottom: 3.25rem;
+    }
+
+    .section-intro-row {
+      gap: 0.7rem;
+      margin-bottom: 1.45rem;
+    }
+
+    .section-intro-copy {
+      font-size: 0.95rem;
+      line-height: 1.54;
+    }
+
+    .workshop-section {
+      padding-top: 3.25rem;
+      padding-bottom: 3.25rem;
+    }
+
+    .workshop-header {
+      margin-bottom: 1.65rem;
+    }
+
+    .workshop-header p {
+      margin-top: 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .workshop-chapter {
+      padding-top: 1.6rem;
+      padding-bottom: 1.6rem;
+      gap: 0.6rem;
+    }
+
+    .workshop-chapter-mobile-img {
+      aspect-ratio: 16 / 10;
+      margin-bottom: 0.35rem;
+    }
+
+    .clinic-section {
+      padding-top: 3.25rem;
+      padding-bottom: 3.25rem;
+    }
+
+    .specialists-grid {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      gap: 1.35rem;
+    }
+
+    .specialists-list {
+      gap: 1.35rem;
+    }
+
+    .specialist-card {
+      padding-top: 1rem;
+      gap: 0.45rem;
+    }
+
+    .client-notes {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      gap: 1.5rem;
+    }
+
+    .client-note {
+      gap: 0.65rem;
+    }
+
+    .client-note + .client-note {
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .client-note blockquote {
+      font-size: 1.15rem;
+      line-height: 1.44;
+    }
+
+    .scheduler-section {
+      padding-top: 3.25rem;
+      padding-bottom: 3.25rem;
+    }
+
+    .scheduler-layout {
+      gap: 1.5rem;
+    }
+
+    .scheduler-aside {
+      gap: 0.95rem;
+    }
+
+    .scheduler-main {
+      padding: 1.25rem;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .visit-section {
+      padding-top: 3.25rem;
+      padding-bottom: 3rem;
+    }
+
+    .visit-hero-plate {
+      aspect-ratio: 16 / 10;
+      margin-bottom: 1.75rem;
+    }
+
+    .visit-grid {
+      gap: 1.75rem;
+    }
+
+    .visit-info {
+      gap: 1.1rem;
+    }
+
+    .visit-info a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .faq-block {
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      gap: 1.25rem;
+    }
+
+    .site-footer {
+      padding-top: 2.25rem;
+      padding-bottom: 2.25rem;
+    }
+
+    .footer-inner {
+      gap: 1.15rem;
+    }
+
+    .footer-nav {
+      gap: 0.35rem 1.25rem;
+    }
+
+    .footer-nav a {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-bottom {
+      margin-top: 1.35rem;
+      padding-top: 1rem;
+      gap: 0.5rem 1rem;
+    }
+
+    .footer-bottom a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
 }
